@@ -1,0 +1,32 @@
+{
+  "samples": 1500,
+  "duration_s": 15.0,
+  "faults": [
+    "both-reversed"
+  ],
+  "max_pitch_deg": 89.45531,
+  "final_pitch_deg": -88.61717,
+  "max_distance_m": 0.4888100065465109,
+  "tail_mean_speed_mps": 0.0,
+  "tail_max_pitch_deg": 88.61717,
+  "motor_cutoff": true,
+  "cutoff_time_s": 1.34,
+  "cutoff_reason": 3,
+  "peak_speed_before_cutoff_mps": 1.315525,
+  "peak_pitch_before_cutoff_deg": 43.844,
+  "stable": false,
+  "imu": "ideal",
+  "scenario": "push",
+  "loop": "cascade",
+  "push": {
+    "at_s": 1.0,
+    "duration_s": 0.2,
+    "force_n": 0.5
+  },
+  "model": {
+    "cpr": 780.0,
+    "stall_torque": 0.12,
+    "no_load_speed": 35.0,
+    "right_scale": 1.15
+  }
+}

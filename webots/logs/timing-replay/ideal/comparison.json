@@ -1,0 +1,49 @@
+{
+  "push": {
+    "start_s": 0.6,
+    "end_s": 0.8,
+    "force_n": 0.5
+  },
+  "settling": {
+    "pitch_band_deg": 1.0,
+    "speed_band_mps": 0.05,
+    "minimum_remaining_s": 1.0
+  },
+  "results": {
+    "before_clean": {
+      "pitch_rms_deg": 0.15172299975946296,
+      "max_pitch_deviation_deg": 0.89517,
+      "settling_time_s_after_push": 3.048,
+      "peak_speed_mps": 0.141321,
+      "cutoff_time_s": null
+    },
+    "after_clean": {
+      "pitch_rms_deg": 0.1274342436482346,
+      "max_pitch_deviation_deg": 0.59693,
+      "settling_time_s_after_push": 2.895,
+      "peak_speed_mps": 0.133409,
+      "cutoff_time_s": null
+    },
+    "before_i2c": {
+      "pitch_rms_deg": 0.18127051289054472,
+      "max_pitch_deviation_deg": 0.82148,
+      "settling_time_s_after_push": 4.185,
+      "peak_speed_mps": 0.137909,
+      "cutoff_time_s": null
+    },
+    "after_i2c": {
+      "pitch_rms_deg": 0.14032279000484355,
+      "max_pitch_deviation_deg": 0.79242,
+      "settling_time_s_after_push": 2.755,
+      "peak_speed_mps": 0.134438,
+      "cutoff_time_s": null
+    },
+    "guard_i2c": {
+      "pitch_rms_deg": 85.80192692426384,
+      "max_pitch_deviation_deg": 89.98572,
+      "settling_time_s_after_push": null,
+      "peak_speed_mps": 0.180968,
+      "cutoff_time_s": 1.481
+    }
+  }
+}

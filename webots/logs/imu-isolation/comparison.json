@@ -1,0 +1,300 @@
+{
+  "common_window_s": [
+    0.6,
+    1.257
+  ],
+  "results": {
+    "reference": {
+      "pitch_rms_deg": 81.53161804435399,
+      "max_pitch_deviation_deg": 89.9999,
+      "settling_time_s_after_push": null,
+      "peak_speed_mps": 1.610458,
+      "cutoff_time_s": 2.794,
+      "common_window_estimate_rms_deg": 3.548338887069041,
+      "common_window_accel_non_gravity_rms_deg": 4.0749884833568455,
+      "pre_cutoff_estimate_peak_deg": 3.99647,
+      "first_estimate_error_over_1deg_s": 0.602,
+      "first_saturation_s": 2.492,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": 1.45169,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": 170.58441,
+        "acc_norm_mps2": 0.0,
+        "pwm": -87.101
+      }
+    },
+    "motion_half": {
+      "pitch_rms_deg": 0.1997093155004888,
+      "max_pitch_deviation_deg": 0.86877,
+      "settling_time_s_after_push": 3.037,
+      "peak_speed_mps": 0.166612,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 0.4433692227020206,
+      "common_window_accel_non_gravity_rms_deg": 2.441524229207872,
+      "pre_cutoff_estimate_peak_deg": 0.6661,
+      "first_estimate_error_over_1deg_s": null,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": -2.0,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": -2.0,
+        "pwm": 120.0
+      }
+    },
+    "gravity_only": {
+      "pitch_rms_deg": 0.12696405103554811,
+      "max_pitch_deviation_deg": 0.64854,
+      "settling_time_s_after_push": 2.937,
+      "peak_speed_mps": 0.135136,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 0.016229955282897376,
+      "common_window_accel_non_gravity_rms_deg": 2.795179155930255,
+      "pre_cutoff_estimate_peak_deg": 0.03122999999999998,
+      "first_estimate_error_over_1deg_s": null,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": -2.0,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": -2.0,
+        "pwm": 120.0
+      }
+    },
+    "period_12_75": {
+      "pitch_rms_deg": 0.42642112783960673,
+      "max_pitch_deviation_deg": 1.31327,
+      "settling_time_s_after_push": 7.338,
+      "peak_speed_mps": 0.228264,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 0.8117721755576595,
+      "common_window_accel_non_gravity_rms_deg": 2.4799090519505267,
+      "pre_cutoff_estimate_peak_deg": 1.06859,
+      "first_estimate_error_over_1deg_s": 0.844,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.015,
+        "true_pitch_deg": -2.01263,
+        "pitch_deg": -2.17827,
+        "acc_pitch_deg": -6.48431,
+        "filter_acc_pitch_deg": -6.48431,
+        "acc_norm_mps2": 34.948575,
+        "pwm": 139.204
+      }
+    },
+    "period_13_33": {
+      "pitch_rms_deg": 0.3901049758002784,
+      "max_pitch_deviation_deg": 1.21507,
+      "settling_time_s_after_push": 7.398,
+      "peak_speed_mps": 0.214379,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 0.7410354900893749,
+      "common_window_accel_non_gravity_rms_deg": 2.3791527624110227,
+      "pre_cutoff_estimate_peak_deg": 0.98289,
+      "first_estimate_error_over_1deg_s": null,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.015,
+        "true_pitch_deg": -2.01263,
+        "pitch_deg": -2.18227,
+        "acc_pitch_deg": -6.48431,
+        "filter_acc_pitch_deg": -6.48431,
+        "acc_norm_mps2": 34.948575,
+        "pwm": 139.444
+      }
+    },
+    "period_15": {
+      "pitch_rms_deg": 0.350729946206671,
+      "max_pitch_deviation_deg": 1.13751,
+      "settling_time_s_after_push": 7.332,
+      "peak_speed_mps": 0.204682,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 0.6803668949511392,
+      "common_window_accel_non_gravity_rms_deg": 2.230405344530759,
+      "pre_cutoff_estimate_peak_deg": 0.93404,
+      "first_estimate_error_over_1deg_s": null,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.017,
+        "true_pitch_deg": -2.02848,
+        "pitch_deg": -2.20933,
+        "acc_pitch_deg": -6.48753,
+        "filter_acc_pitch_deg": -6.48753,
+        "pwm": 142.321
+      }
+    },
+    "period_old_trace": {
+      "pitch_rms_deg": 0.3777936509248671,
+      "max_pitch_deviation_deg": 1.2298,
+      "settling_time_s_after_push": 6.947,
+      "peak_speed_mps": 0.217383,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 0.7522588145575908,
+      "common_window_accel_non_gravity_rms_deg": 2.3614453174296037,
+      "pre_cutoff_estimate_peak_deg": 1.0072699999999999,
+      "first_estimate_error_over_1deg_s": 0.902,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.026,
+        "true_pitch_deg": -2.11996,
+        "pitch_deg": -2.37652,
+        "acc_pitch_deg": -6.74314,
+        "filter_acc_pitch_deg": -6.74314,
+        "pwm": 146.181
+      }
+    },
+    "delay_1": {
+      "pitch_rms_deg": 82.41700325843125,
+      "max_pitch_deviation_deg": 89.98599,
+      "settling_time_s_after_push": null,
+      "peak_speed_mps": 1.605696,
+      "cutoff_time_s": 2.528,
+      "common_window_estimate_rms_deg": 3.6637289552449155,
+      "common_window_accel_non_gravity_rms_deg": 4.034345700386905,
+      "pre_cutoff_estimate_peak_deg": 4.1305000000000005,
+      "first_estimate_error_over_1deg_s": 0.602,
+      "first_saturation_s": 2.222,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": 1.44936,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": 170.46817,
+        "pwm": -86.962
+      }
+    },
+    "delay_2": {
+      "pitch_rms_deg": 83.01813573827751,
+      "max_pitch_deviation_deg": 89.99,
+      "settling_time_s_after_push": null,
+      "peak_speed_mps": 1.601414,
+      "cutoff_time_s": 2.346,
+      "common_window_estimate_rms_deg": 3.778400971232688,
+      "common_window_accel_non_gravity_rms_deg": 4.0514293459970485,
+      "pre_cutoff_estimate_peak_deg": 4.246180000000001,
+      "first_estimate_error_over_1deg_s": 0.602,
+      "first_saturation_s": 2.052,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": 1.45768,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": 170.88394,
+        "pwm": -87.461
+      }
+    },
+    "delay_5": {
+      "pitch_rms_deg": 1.681736700755366,
+      "max_pitch_deviation_deg": 3.26468,
+      "settling_time_s_after_push": null,
+      "peak_speed_mps": 0.559366,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 2.4113456186891193,
+      "common_window_accel_non_gravity_rms_deg": 3.283474120049733,
+      "pre_cutoff_estimate_peak_deg": 2.81732,
+      "first_estimate_error_over_1deg_s": 0.602,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": -0.65247,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": 65.37657,
+        "pwm": 39.148
+      }
+    },
+    "delay_10": {
+      "pitch_rms_deg": 86.52385168002785,
+      "max_pitch_deviation_deg": 89.98778,
+      "settling_time_s_after_push": null,
+      "peak_speed_mps": 1.553961,
+      "cutoff_time_s": 1.257,
+      "common_window_estimate_rms_deg": 5.850592489884717,
+      "common_window_accel_non_gravity_rms_deg": 5.083533323159764,
+      "pre_cutoff_estimate_peak_deg": 6.20057,
+      "first_estimate_error_over_1deg_s": 0.602,
+      "first_saturation_s": 0.992,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": 1.15375,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": 155.68729,
+        "pwm": -69.225
+      }
+    },
+    "gravity_delay_2": {
+      "pitch_rms_deg": 0.12632150714714355,
+      "max_pitch_deviation_deg": 0.63763,
+      "settling_time_s_after_push": 2.887,
+      "peak_speed_mps": 0.133755,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 0.009639988919269376,
+      "common_window_accel_non_gravity_rms_deg": 2.8827945593150868,
+      "pre_cutoff_estimate_peak_deg": 0.01852999999999999,
+      "first_estimate_error_over_1deg_s": null,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": -2.0,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": -2.0,
+        "pwm": 120.0
+      }
+    },
+    "startup_gravity": {
+      "pitch_rms_deg": 0.6289334674214332,
+      "max_pitch_deviation_deg": 1.70215,
+      "settling_time_s_after_push": 9.989,
+      "peak_speed_mps": 0.281055,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 1.1327464601136479,
+      "common_window_accel_non_gravity_rms_deg": 2.8170396811799474,
+      "pre_cutoff_estimate_peak_deg": 1.46806,
+      "first_estimate_error_over_1deg_s": 0.762,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.012,
+        "true_pitch_deg": -2.0,
+        "pitch_deg": -2.0,
+        "acc_pitch_deg": 170.58441,
+        "filter_acc_pitch_deg": -2.0,
+        "acc_norm_mps2": 0.0,
+        "pwm": 120.0
+      }
+    },
+    "phase_3": {
+      "pitch_rms_deg": 0.585756663491623,
+      "max_pitch_deviation_deg": 1.60345,
+      "settling_time_s_after_push": 9.879,
+      "peak_speed_mps": 0.262066,
+      "cutoff_time_s": null,
+      "common_window_estimate_rms_deg": 1.0485809641721724,
+      "common_window_accel_non_gravity_rms_deg": 2.694943037992218,
+      "pre_cutoff_estimate_peak_deg": 1.34831,
+      "first_estimate_error_over_1deg_s": 0.795,
+      "first_saturation_s": null,
+      "first_control_event": {
+        "time": 0.015,
+        "true_pitch_deg": -2.01263,
+        "pitch_deg": -2.15916,
+        "acc_pitch_deg": -6.48431,
+        "filter_acc_pitch_deg": -6.48431,
+        "acc_norm_mps2": 34.948575,
+        "pwm": 138.057
+      }
+    }
+  },
+  "reference_no_push": {
+    "pitch_rms_deg": 1.290651136472275,
+    "max_pitch_deviation_deg": 3.76932,
+    "settling_time_s_after_push": null,
+    "peak_speed_mps": 0.570414,
+    "cutoff_time_s": null
+  }
+}

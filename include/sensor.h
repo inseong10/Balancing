@@ -16,6 +16,18 @@ typedef struct {
 
 
 void Sensor_I2C2_Init(void);
+#if defined(BALANCE_I2C_BOUNDED)
+#define SENSOR_I2C_RECOVERING (-2)
+#define SENSOR_I2C_BUS_HELD (-3)
+#if defined(BALANCE_DRIVE_GUARD) && defined(BALANCE_PROFILE)
+uint32_t Sensor_GuardRecoveryCount(void);
+uint32_t Sensor_GuardNackCount(void);
+#endif
+#if defined(BALANCE_GUARD_TEST)
+void Sensor_GuardTestInject(int nack, int hold_sda);
+#endif
+int Sensor_I2C2_ServiceRecovery(void);
+#endif
 int Sensor_MPU6050_Init(void);
 int Sensor_MPU6050_ReadRaw(MPU6050_RawData *raw);
 void Sensor_PrintLastI2CError(void);

@@ -1,0 +1,98 @@
+{
+  "clock_hz": 72000000,
+  "samples": 600,
+  "i2c_successes": 556,
+  "i2c_failures": 4,
+  "i2c_deferred": 1,
+  "period_us_all": {
+    "min": 10000.0,
+    "mean": 10000.0,
+    "median": 10000.0,
+    "p95": 10000.0,
+    "max": 10000.0,
+    "stdev": 0.0
+  },
+  "periods_over_10ms": 0,
+  "periods_over_10_01ms": 0,
+  "period_peak_to_peak_us": 0.0,
+  "successful_iterations": {
+    "i2c_us": {
+      "min": 1557.486111111111,
+      "mean": 1557.8623101518783,
+      "median": 1557.8472222222222,
+      "p95": 1557.8472222222222,
+      "max": 1559.0416666666665,
+      "stdev": 0.16568105532170668
+    },
+    "through_pwm_us": {
+      "min": 1605.0138888888887,
+      "mean": 1674.4948291366904,
+      "median": 1679.6527777777776,
+      "p95": 1682.0416666666665,
+      "max": 1714.25,
+      "stdev": 19.71195832321448
+    },
+    "work_us": {
+      "min": 1605.0138888888887,
+      "mean": 1685.233638089528,
+      "median": 1680.8888888888887,
+      "p95": 1715.236111111111,
+      "max": 1895.8472222222222,
+      "stdev": 49.56872406906557
+    }
+  },
+  "failed_i2c_call_us": {
+    "min": 5.222222222222222,
+    "mean": 74.31597222222221,
+    "median": 97.34722222222221,
+    "p95": 97.34722222222221,
+    "max": 97.34722222222221,
+    "stdev": 39.8912951618207
+  },
+  "run_counters_including_warmup": {
+    "skipped_releases": 0,
+    "missed_deadlines": 0,
+    "uart_dropped_bytes": 0,
+    "guard_recovery_requests": 5,
+    "guard_nacks": 3
+  },
+  "drive_guard": {
+    "bus_held_samples": 39,
+    "nonzero_pwm_while_inhibited": 0,
+    "stby_high_samples": 0,
+    "transitions": [
+      {
+        "index": 0,
+        "state": 0
+      },
+      {
+        "index": 10,
+        "state": 1
+      },
+      {
+        "index": 60,
+        "state": 0
+      },
+      {
+        "index": 62,
+        "state": 2
+      },
+      {
+        "index": 75,
+        "state": 1
+      },
+      {
+        "index": 120,
+        "state": 0
+      },
+      {
+        "index": 121,
+        "state": 2
+      },
+      {
+        "index": 180,
+        "state": 1
+      }
+    ]
+  }
+}

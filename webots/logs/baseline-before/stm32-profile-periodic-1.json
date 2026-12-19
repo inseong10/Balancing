@@ -1,0 +1,49 @@
+{
+  "clock_hz": 72000000,
+  "samples": 600,
+  "i2c_successes": 600,
+  "i2c_failures": 0,
+  "period_us_all": {
+    "min": 10000.0,
+    "mean": 10000.0,
+    "median": 10000.0,
+    "p95": 10000.0,
+    "max": 10000.0,
+    "stdev": 0.0
+  },
+  "periods_over_10ms": 0,
+  "periods_over_10_01ms": 0,
+  "period_peak_to_peak_us": 0.0,
+  "successful_iterations": {
+    "i2c_us": {
+      "min": 1554.2083333333333,
+      "mean": 1554.2144907407405,
+      "median": 1554.2083333333333,
+      "p95": 1554.2083333333333,
+      "max": 1554.375,
+      "stdev": 0.027766625847843965
+    },
+    "through_pwm_us": {
+      "min": 1638.5972222222222,
+      "mean": 1640.3607407407405,
+      "median": 1638.736111111111,
+      "p95": 1642.125,
+      "max": 1643.7638888888887,
+      "stdev": 1.8002730393243112
+    },
+    "work_us": {
+      "min": 1639.8333333333333,
+      "mean": 1652.368148148148,
+      "median": 1643.361111111111,
+      "p95": 1645.0,
+      "max": 1869.0694444444443,
+      "stdev": 46.64286135682635
+    }
+  },
+  "failed_i2c_call_us": null,
+  "run_counters_including_warmup": {
+    "skipped_releases": 0,
+    "missed_deadlines": 0,
+    "uart_dropped_bytes": 0
+  }
+}

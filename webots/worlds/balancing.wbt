@@ -1,0 +1,123 @@
+#VRML_SIM R2025a utf8
+# SI units: X forward, Y left, Z up. Model values are assumptions, not hardware measurements.
+WorldInfo {
+  basicTimeStep 10
+  coordinateSystem "ENU"
+  contactProperties [
+    ContactProperties {
+      material1 "tire"
+      material2 "floor"
+      coulombFriction [ 1.2 ]
+      bounce 0
+    }
+  ]
+}
+Viewpoint {
+  orientation 0.147024424 0.060899511 -0.987256334 2.365222410
+  position 0.65 0.65 0.4
+  follow "Balancing"
+}
+Background { skyColor [ 0.08 0.11 0.17 ] }
+DirectionalLight { direction -1 -1 -3 intensity 1 }
+DirectionalLight { direction 1 1 -1 intensity 0.5 }
+Solid {
+  translation 0 0 -0.025
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.23 0.28 0.34 roughness 1 metalness 0 }
+      geometry Box { size 20 20 0.05 }
+    }
+  ]
+  name "floor"
+  contactMaterial "floor"
+  boundingObject Box { size 20 20 0.05 }
+}
+DEF BALANCING Robot {
+  translation 0 0 0.041
+  rotation 0 1 0 0.034906585
+  name "Balancing"
+  controller "balancing"
+  supervisor TRUE
+  children [
+    Pose {
+      translation 0 0 0.12
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.05 0.58 0.72 roughness 0.5 metalness 0.15 }
+          geometry Box { size 0.07 0.14 0.18 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.037 0 0.16
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 1 0.5 0.12 roughness 0.6 metalness 0 }
+          geometry Box { size 0.008 0.09 0.025 }
+        }
+      ]
+    }
+    Accelerometer { name "accelerometer" }
+    Gyro { name "gyro" }
+    InertialUnit { name "attitude" }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 0.09 0
+        dampingConstant 0.0001
+      }
+      device [
+        RotationalMotor { name "left motor" maxTorque 2 maxVelocity 100 }
+        PositionSensor { name "left encoder" }
+      ]
+      endPoint Solid {
+        translation 0 0.09 0
+        rotation 1 0 0 1.570796327
+        name "left wheel"
+        contactMaterial "tire"
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.025 0.03 0.04 roughness 1 metalness 0 }
+            geometry Cylinder { radius 0.04 height 0.025 subdivision 32 }
+          }
+        ]
+        boundingObject Cylinder { radius 0.04 height 0.025 }
+        physics Physics { density -1 mass 0.05 }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 -0.09 0
+        dampingConstant 0.0001
+      }
+      device [
+        RotationalMotor { name "right motor" maxTorque 2 maxVelocity 100 }
+        PositionSensor { name "right encoder" }
+      ]
+      endPoint Solid {
+        translation 0 -0.09 0
+        rotation 1 0 0 1.570796327
+        name "right wheel"
+        contactMaterial "tire"
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.025 0.03 0.04 roughness 1 metalness 0 }
+            geometry Cylinder { radius 0.04 height 0.025 subdivision 32 }
+          }
+        ]
+        boundingObject Cylinder { radius 0.04 height 0.025 }
+        physics Physics { density -1 mass 0.05 }
+      }
+    }
+  ]
+  boundingObject Pose {
+    translation 0 0 0.12
+    children [ Box { size 0.07 0.14 0.18 } ]
+  }
+  physics Physics {
+    density -1
+    mass 0.8
+    centerOfMass [ 0 0 0.12 ]
+  }
+}

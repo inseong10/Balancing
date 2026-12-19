@@ -1,0 +1,89 @@
+{
+  "clock_hz": 72000000,
+  "samples": 600,
+  "i2c_successes": 600,
+  "i2c_failures": 0,
+  "i2c_deferred": 0,
+  "period_us_all": {
+    "min": 10000.0,
+    "mean": 10000.0,
+    "median": 10000.0,
+    "p95": 10000.0,
+    "max": 10000.0,
+    "stdev": 0.0
+  },
+  "periods_over_10ms": 0,
+  "periods_over_10_01ms": 0,
+  "period_peak_to_peak_us": 0.0,
+  "successful_iterations": {
+    "i2c_us": {
+      "min": 1556.125,
+      "mean": 1556.724351851852,
+      "median": 1556.736111111111,
+      "p95": 1556.736111111111,
+      "max": 1556.9583333333333,
+      "stdev": 0.09206195169149288
+    },
+    "through_pwm_us": {
+      "min": 1614.2638888888887,
+      "mean": 1689.336273148148,
+      "median": 1689.6666666666665,
+      "p95": 1689.9583333333333,
+      "max": 1724.3194444444443,
+      "stdev": 6.325968501459688
+    },
+    "work_us": {
+      "min": 1614.2638888888887,
+      "mean": 1700.8090046296295,
+      "median": 1690.8333333333333,
+      "p95": 1693.9027777777776,
+      "max": 1905.75,
+      "stdev": 46.287161899798384
+    }
+  },
+  "failed_i2c_call_us": null,
+  "run_counters_including_warmup": {
+    "skipped_releases": 0,
+    "missed_deadlines": 0,
+    "uart_dropped_bytes": 0,
+    "guard_recovery_requests": 0,
+    "guard_nacks": 0
+  },
+  "startup_accel": {
+    "threshold_g": 0.5,
+    "active_samples": 10,
+    "accel_skipped": 0,
+    "first_startup_index": 4,
+    "startup_norm_g": {
+      "min": 0.9750497621895409,
+      "mean": 0.9795375387941677,
+      "median": 0.979206164188481,
+      "p95": 0.9830408288969392,
+      "max": 0.9830408288969392,
+      "stdev": 0.0022031723007216552
+    },
+    "all_valid_norm_g": {
+      "min": 0.9689276132503053,
+      "mean": 0.9796050419655121,
+      "median": 0.9794826031499486,
+      "p95": 0.985104003295261,
+      "max": 0.9908410796356479,
+      "stdev": 0.003471168178444991
+    }
+  },
+  "drive_guard": {
+    "bus_held_samples": 0,
+    "nonzero_pwm_while_inhibited": 0,
+    "stby_high_samples": 0,
+    "transitions": [
+      {
+        "index": 0,
+        "state": 0
+      },
+      {
+        "index": 4,
+        "state": 1
+      }
+    ]
+  }
+}

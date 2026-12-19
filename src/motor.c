@@ -1,5 +1,6 @@
 #include "stm32f103xb.h"
 #include "motor.h"
+#include "balance_control.h"
 #include "serial.h"
 #include <stdint.h>
 
@@ -87,23 +88,6 @@ static void Motor_SetLeftSigned(int16_t pwm)
     }
 
     TIM2->CCR2 = mag;
-}
-
-static float MoveToward(float current, float target, float max_step)
-{
-    if (current < target) {
-        current += max_step;
-        if (current > target) {
-            current = target;
-        }
-    } else if (current > target) {
-        current -= max_step;
-        if (current < target) {
-            current = target;
-        }
-    }
-
-    return current;
 }
 
 void Motor_GPIO_Init(void)
@@ -351,16 +335,9 @@ float Left_GetSpeed(float dt){
     return speed;
 }
 
-float Motor_PID_Control(float target_speed, float speed){
-    float Kv = 0.043f;
-    float error = target_speed*0.07 -speed;
-
-    float target_angle = Kv * error;
-
-    if(target_angle > 10) target_angle = 10;
-    else if (target_angle < -10) target_angle = -10;
-
-    return target_angle;
+float Motor_PID_Control(float target_speed, float speed)
+{
+    return Balance_SpeedAngle(&BALANCE_DEFAULT_CONFIG, target_speed, speed);
 }
 
 void Motor_UpdateTargetSpeed(float dt)
@@ -371,7 +348,7 @@ void Motor_UpdateTargetSpeed(float dt)
         limited_dt = 0.0005f;
     }
 
-    target_speed = MoveToward(target_speed,
+    target_speed = Balance_MoveToward(target_speed,
                               cmd_target_speed,
                               MOTOR_SPEED_RAMP_RATE * limited_dt);
 }

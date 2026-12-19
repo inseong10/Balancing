@@ -1,6 +1,26 @@
 #include "sensor.h"
+#include "balance_control.h"
 #include "serial.h"
 #include <math.h>
+
+#if defined(BALANCE_I2C_FAULT_TEST)
+#include "i2c_fault_test.h"
+#define I2C_TEST_CYCLES (*(volatile uint32_t *)0xE0001004UL)
+I2CFaultTrace i2c_fault_trace;
+static unsigned int i2c_test_mode;
+
+void I2CFault_Arm(unsigned int mode)
+{
+    i2c_test_mode = mode;
+    i2c_fault_trace = (I2CFaultTrace){0};
+}
+#endif
+#if defined(BALANCE_GUARD_TEST)
+#if !defined(BALANCE_PROFILE) || !defined(BALANCE_DRIVE_GUARD)
+#error "Guard fault injection requires the motor-disabled guard profile"
+#endif
+static int guard_test_nack, guard_test_hold_sda;
+#endif
 
 #define MPU6050_ADDR          0x68
 #define MPU6050_PWR_MGMT_1    0x6B
@@ -10,10 +30,6 @@
 #define GYRO_SENS_250DPS      131.0f
 //#define DT_SEC                0.01f
 
-#define KP                    60.0f
-#define KI                    0.0f
-#define KD                    1.2f
-#define PWM_MAX               900.0f
 #define I2C_SR1_BERR          (1UL << 8)
 #define I2C_SR1_ARLO          (1UL << 9)
 #define I2C_SR1_AF            (1UL << 10)
@@ -38,13 +54,18 @@ static I2C2_ErrorInfo g_i2c2_last_error = {
 };
 
 static uint32_t g_i2c2_sr1_seen = 0U;
+#if defined(BALANCE_DRIVE_GUARD) && defined(BALANCE_PROFILE)
+static uint32_t guard_nacks;
+#endif
 
+#if !defined(BALANCE_I2C_BOUNDED)
 static void delay_loop(volatile uint32_t count)
 {
     while (count--) {
         __asm volatile("nop");
     }
 }
+#endif
 
 static void Serial_WriteHex4(uint8_t value)
 {
@@ -73,6 +94,9 @@ static void I2C2_SetError(const char *op,
                           uint8_t reg,
                           uint8_t index)
 {
+#if defined(BALANCE_I2C_FAULT_TEST)
+    const uint32_t detected = I2C_TEST_CYCLES;
+#endif
     g_i2c2_last_error.op = op;
     g_i2c2_last_error.step = step;
     g_i2c2_last_error.dev_addr = dev_addr;
@@ -83,6 +107,16 @@ static void I2C2_SetError(const char *op,
     g_i2c2_last_error.sr1_seen = g_i2c2_sr1_seen;
     g_i2c2_last_error.sr1 = I2C2->SR1;
     g_i2c2_last_error.sr2 = I2C2->SR2;
+#if defined(BALANCE_DRIVE_GUARD) && defined(BALANCE_PROFILE)
+    if ((g_i2c2_last_error.sr1 | g_i2c2_last_error.sr1_seen) & I2C_SR1_AF)
+        ++guard_nacks;
+#endif
+#if defined(BALANCE_I2C_FAULT_TEST)
+    i2c_fault_trace.stage = step;
+    i2c_fault_trace.detected = detected;
+    i2c_fault_trace.sr1 = g_i2c2_last_error.sr1 | g_i2c2_last_error.sr1_seen;
+    i2c_fault_trace.sr2 = g_i2c2_last_error.sr2;
+#endif
 }
 
 static void I2C2_ClearError(void)
@@ -106,6 +140,7 @@ static void I2C2_PrintFlag(const char *name)
     Serial_WriteString(name);
 }
 
+#if !defined(BALANCE_I2C_BOUNDED)
 static void I2C2_PrintBusState(const char *stage)
 {
     Serial_WriteString("I2C RECOVER ");
@@ -120,6 +155,7 @@ static void I2C2_PrintBusState(const char *stage)
     Serial_WriteHex16((uint16_t)I2C2->SR2);
     Serial_WriteString("\r\n");
 }
+#endif
 
 static void I2C2_PrintDiagnosis(void)
 {
@@ -155,6 +191,37 @@ static void I2C2_PrintDiagnosis(void)
 
 /* ---------------- I2C2 low-level ---------------- */
 
+#if defined(BALANCE_I2C_BOUNDED)
+/* TIM1 is free-running at 1 MHz. Unsigned subtraction covers counter wrap. */
+#define I2C_TRANSACTION_US 2500U
+#define I2C_RECOVERY_STEP_US 150U
+static uint16_t transaction_start;
+static uint16_t recovery_since;
+static unsigned int recovery_step;
+
+static int I2C2_Expired(void)
+{
+    return (uint16_t)((uint16_t)TIM1->CNT - transaction_start) >= I2C_TRANSACTION_US;
+}
+
+static int wait_set(volatile uint32_t *reg, uint32_t mask)
+{
+    while (!I2C2_Expired()) {
+        if (*reg & mask)
+            return 0;
+    }
+    return -1;
+}
+
+static int wait_clear(volatile uint32_t *reg, uint32_t mask)
+{
+    while (!I2C2_Expired()) {
+        if (!(*reg & mask))
+            return 0;
+    }
+    return -1;
+}
+#else
 static int wait_set(volatile uint32_t *reg, uint32_t mask)
 {
     uint32_t timeout = 100000U;
@@ -178,6 +245,7 @@ static int wait_clear(volatile uint32_t *reg, uint32_t mask)
     }
     return 0;
 }
+#endif
 
 static void I2C2_GPIO_Init(void)
 {
@@ -189,8 +257,27 @@ static void I2C2_GPIO_Init(void)
     GPIOB->CRH |=  (0xFUL << 8);
 
     GPIOB->CRH &= ~(0xFUL << 12);
+#if defined(BALANCE_GUARD_TEST)
+    GPIOB->CRH |= (guard_test_hold_sda ? 0x7UL : 0xFUL) << 12;
+#else
     GPIOB->CRH |=  (0xFUL << 12);
+#endif
 }
+
+#if defined(BALANCE_GUARD_TEST)
+void Sensor_GuardTestInject(int nack, int hold_sda)
+{
+    guard_test_nack = nack;
+    if (hold_sda == guard_test_hold_sda)
+        return;
+    guard_test_hold_sda = hold_sda;
+    if (hold_sda)
+        GPIOB->BRR = 1UL << 11;
+    else
+        GPIOB->BSRR = 1UL << 11;
+    I2C2_GPIO_Init();
+}
+#endif
 
 static void I2C2_InitHw(void)
 {
@@ -212,6 +299,115 @@ void Sensor_I2C2_Init(void)
     I2C2_InitHw();
 }
 
+#if defined(BALANCE_I2C_BOUNDED)
+#define I2C_SCL_PIN (1UL << 10)
+#define I2C_SDA_PIN (1UL << 11)
+#define RECOVERY_FIRST_EDGE 2U
+#define RECOVERY_STOP_LOW (RECOVERY_FIRST_EDGE + 2U * 9U)
+
+#if defined(BALANCE_DRIVE_GUARD)
+static unsigned int line_clear_attempted;
+static int held_after_clear;
+static uint32_t recovery_count;
+#endif
+
+static void I2C2_Recover(void)
+{
+    /* Schedule only. No peripheral reset, delays or logging in the read path. */
+    recovery_step = 1U;
+#if defined(BALANCE_DRIVE_GUARD)
+    ++recovery_count;
+#endif
+}
+
+#if defined(BALANCE_DRIVE_GUARD)
+static int I2C2_CheckBeforeTransfer(void)
+{
+    if (recovery_step != 0U)
+        return SENSOR_I2C_RECOVERING;
+    if ((GPIOB->IDR & (I2C_SCL_PIN | I2C_SDA_PIN)) != (I2C_SCL_PIN | I2C_SDA_PIN)) {
+        if (line_clear_attempted)
+            return SENSOR_I2C_BUS_HELD;
+        line_clear_attempted = 1U;
+        I2C2_SetError("bus", "idle_line_low", MPU6050_ADDR, 0U, 0xFFU);
+        I2C2_Recover();
+        return -1;
+    }
+    line_clear_attempted = 0U;
+    if (held_after_clear) {
+        /* A pin can be released while the peripheral still sees a stale BUSY. */
+        held_after_clear = 0;
+        recovery_step = RECOVERY_STOP_LOW + 2U;
+        recovery_since = (uint16_t)TIM1->CNT;
+        ++recovery_count;
+        return SENSOR_I2C_RECOVERING;
+    }
+    return 0;
+}
+
+#if defined(BALANCE_PROFILE)
+uint32_t Sensor_GuardRecoveryCount(void)
+{
+    return recovery_count;
+}
+
+uint32_t Sensor_GuardNackCount(void)
+{
+    return guard_nacks;
+}
+#endif
+#endif
+
+static void I2C2_ReleaseSda(void)
+{
+#if defined(BALANCE_GUARD_TEST)
+    if (guard_test_hold_sda)
+        return;
+#endif
+    GPIOB->BSRR = I2C_SDA_PIN;
+}
+
+int Sensor_I2C2_ServiceRecovery(void)
+{
+    const unsigned int step = recovery_step;
+    if (step == 0U)
+        return 0;
+    if (step != 1U && (uint16_t)((uint16_t)TIM1->CNT - recovery_since) < I2C_RECOVERY_STEP_US)
+        return 1;
+
+    if (step == 1U) {
+        RCC->APB1RSTR |= RCC_APB1RSTR_I2C2RST;
+        RCC->APB1RSTR &= ~RCC_APB1RSTR_I2C2RST;
+        GPIOB->BSRR = I2C_SCL_PIN;
+        I2C2_ReleaseSda();
+        GPIOB->CRH = (GPIOB->CRH & ~((0xFUL << 8) | (0xFUL << 12))) |
+                     ((0x7UL << 8) | (0x7UL << 12));
+    } else if (step < RECOVERY_STOP_LOW) {
+        if (step % 2U == 0U)
+            GPIOB->BRR = I2C_SCL_PIN;
+        else
+            GPIOB->BSRR = I2C_SCL_PIN;
+    } else if (step == RECOVERY_STOP_LOW) {
+        GPIOB->BRR = I2C_SDA_PIN;
+    } else if (step == RECOVERY_STOP_LOW + 1U) {
+        I2C2_ReleaseSda();
+    } else {
+#if defined(BALANCE_DRIVE_GUARD)
+        held_after_clear = (GPIOB->IDR & (I2C_SCL_PIN | I2C_SDA_PIN)) !=
+                           (I2C_SCL_PIN | I2C_SDA_PIN);
+#endif
+        I2C2_InitHw();
+        recovery_step = 0U;
+#if defined(BALANCE_I2C_FAULT_TEST)
+        i2c_fault_trace.recovered = I2C_TEST_CYCLES;
+#endif
+        return 0;
+    }
+    recovery_since = (uint16_t)TIM1->CNT;
+    recovery_step = step + 1U;
+    return 1;
+}
+#else
 static void I2C2_DeInit(void)
 {
     I2C2->CR1 &= ~I2C_CR1_PE;
@@ -286,7 +482,11 @@ static void I2C2_Recover(void)
     I2C2_InitHw();
     I2C2_PrintBusState("after_init");
     delay_loop(2000);
+#if defined(BALANCE_I2C_FAULT_TEST)
+    i2c_fault_trace.recovered = I2C_TEST_CYCLES;
+#endif
 }
+#endif
 
 
 
@@ -305,13 +505,19 @@ static int I2C2_SendAddress(uint8_t addr)
 {
     volatile uint32_t temp;
     uint32_t sr1;
+#if !defined(BALANCE_I2C_BOUNDED)
     uint32_t timeout = 100000U;
+#endif
 
     g_i2c2_sr1_seen = 0U;
 
     I2C2->DR = addr;
 
+#if defined(BALANCE_I2C_BOUNDED)
+    while (!I2C2_Expired()) {
+#else
     while (timeout-- != 0U) {
+#endif
         sr1 = I2C2->SR1;
         g_i2c2_sr1_seen |= sr1 & (I2C_SR1_ADDR | I2C_SR1_AF | I2C_SR1_BERR | I2C_SR1_ARLO);
 
@@ -507,6 +713,14 @@ void Sensor_FilterReset(float pitch_init)
 
 int Sensor_MPU6050_Init(void)
 {
+#if defined(BALANCE_DRIVE_GUARD)
+    const int bus = I2C2_CheckBeforeTransfer();
+    if (bus != 0)
+        return bus;
+#endif
+#if defined(BALANCE_I2C_BOUNDED)
+    transaction_start = (uint16_t)TIM1->CNT;
+#endif
     return I2C2_WriteReg(MPU6050_ADDR, MPU6050_PWR_MGMT_1, 0x00);
 }
 
@@ -514,7 +728,30 @@ int Sensor_MPU6050_ReadRaw(MPU6050_RawData *raw)
 {
     uint8_t data[14];
 
-    if (I2C2_ReadRegs(MPU6050_ADDR, MPU6050_ACCEL_XOUT_H, data, 14) < 0) {
+#if defined(BALANCE_I2C_BOUNDED)
+#if defined(BALANCE_DRIVE_GUARD)
+    const int bus = I2C2_CheckBeforeTransfer();
+    if (bus != 0)
+        return bus;
+#else
+    if (recovery_step != 0U)
+        return SENSOR_I2C_RECOVERING;
+#endif
+    transaction_start = (uint16_t)TIM1->CNT;
+#endif
+#if defined(BALANCE_I2C_FAULT_TEST)
+    uint8_t address = i2c_test_mode == FAULT_NACK ? 0x69U : MPU6050_ADDR;
+    if (i2c_test_mode == FAULT_START_TIMEOUT) {
+        /* Suppress START on this one transaction. Recovery re-enables the peripheral. */
+        I2C2->CR1 &= ~I2C_CR1_PE;
+    }
+    i2c_test_mode = FAULT_NONE;
+#elif defined(BALANCE_GUARD_TEST)
+    const uint8_t address = guard_test_nack ? 0x69U : MPU6050_ADDR;
+#else
+    const uint8_t address = MPU6050_ADDR;
+#endif
+    if (I2C2_ReadRegs(address, MPU6050_ACCEL_XOUT_H, data, 14) < 0) {
         return -1;
     }
 
@@ -600,8 +837,7 @@ float Sensor_GetGyroYDegPerSec(int16_t gy_raw)
 
 float Sensor_ComplementaryFilter(float pitch_prev, float gyro_rate, float pitch_acc, float dt)
 {
-    return 0.98f * (pitch_prev + gyro_rate * dt)
-         + 0.02f * pitch_acc;
+    return Balance_Filter(&BALANCE_DEFAULT_CONFIG, pitch_prev, gyro_rate, pitch_acc, dt);
 }
 
 void Sensor_PID_Reset(void)
@@ -611,21 +847,8 @@ void Sensor_PID_Reset(void)
 
 float Sensor_PID_Control(float target_angle, float pitch, float pitch_rate, float dt)
 {
-  
-    float error;
-    float control;
-
-    error = -target_angle-pitch;
-    integral += error * dt;
-
-    control = KP * error
-            + KI * integral
-            - KD * pitch_rate;
-
-    if (control > PWM_MAX)  control = PWM_MAX;
-    if (control < -PWM_MAX) control = -PWM_MAX;
-
-    return control;
+    return Balance_PitchPWM(&BALANCE_DEFAULT_CONFIG, &integral,
+                            target_angle, pitch, pitch_rate, dt);
 }
 
 void Print_SensorLog(float pitch_acc, float pitch, float control){

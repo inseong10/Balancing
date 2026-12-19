@@ -1,0 +1,42 @@
+{
+  "conditions": "Same Nucleo, nominal 72 MHz DWT, STBY off, no motors or encoders, 40 warmup iterations",
+  "before": {
+    "samples": 600,
+    "i2c_successes": 600,
+    "period_min_us": 12754.097222222223,
+    "period_mean_us": 13326.300046296297,
+    "period_max_us": 24197.972222222223,
+    "period_stddev_us": 2494.106310499758,
+    "period_span_us": 11443.875,
+    "periods_over_10ms": 600,
+    "work_mean_us": 2211.439398148148,
+    "work_max_us": 13083.111111111111,
+    "through_pwm_mean_us": 1638.5293981481482,
+    "i2c_mean_us": 1554.2082175925925,
+    "log_iteration_extra_mean_us": 11444.477777777778,
+    "log_iterations": 30,
+    "counters_including_warmup": {}
+  },
+  "after": {
+    "samples": 600,
+    "i2c_successes": 600,
+    "period_min_us": 10000.0,
+    "period_mean_us": 10000.0,
+    "period_max_us": 10000.0,
+    "period_stddev_us": 0.0,
+    "period_span_us": 0.0,
+    "periods_over_10ms": 0,
+    "work_mean_us": 1652.368148148148,
+    "work_max_us": 1869.0694444444443,
+    "through_pwm_mean_us": 1640.3607407407408,
+    "i2c_mean_us": 1554.2144907407408,
+    "log_iteration_extra_mean_us": 216.66203703703704,
+    "log_iterations": 30,
+    "counters_including_warmup": {
+      "skipped_releases": 0,
+      "missed_deadlines": 0,
+      "uart_dropped_bytes": 0
+    }
+  },
+  "work_max_reduction_percent": 85.7138762441825
+}
